@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kollywood Connect - free Tamil cinema puzzles and movie guessing games in Tamil and English.">
+<title>Kollywood Connect | Tamil Movie Puzzle Games</title>
+<style>
+:root{--lav:#eee6ff;--purple:#7952b8;--deep:#49346b;--ink:#302642;--muted:#766d83;--white:#fff;--line:#e8e0f2;--soft:#faf8ff;--green:#25865a;--red:#b84d5a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f7f2ff 0%,#fff 420px);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer}.wrap{width:min(1080px,92%);margin:auto}
+header{padding:22px 0 12px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:var(--purple);color:white;display:grid;place-items:center;font-size:24px;box-shadow:0 8px 22px #7952b833}.brand h1{font-size:21px;margin:0;color:var(--deep)}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.lang{border:1px solid var(--line);background:white;border-radius:999px;padding:9px 13px;color:var(--deep);font-weight:700}
+.hero{padding:36px 0 26px;text-align:center}.eyebrow{display:inline-block;padding:7px 12px;background:#eee6ff;border-radius:999px;color:var(--purple);font-size:12px;font-weight:800;letter-spacing:.04em}.hero h2{font-size:clamp(32px,6vw,54px);line-height:1.06;margin:16px auto 12px;max-width:760px;color:var(--deep);letter-spacing:-.04em}.hero p{max-width:610px;margin:0 auto;color:var(--muted);font-size:16px;line-height:1.6}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0 0}.stat{background:white;border:1px solid var(--line);padding:9px 14px;border-radius:13px;font-size:13px;color:var(--muted)}.stat strong{color:var(--deep)}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 0 14px}.section-title h3{margin:0;color:var(--deep);font-size:21px}.section-title span{font-size:12px;color:var(--muted)}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.mode{background:white;border:1px solid var(--line);border-radius:20px;padding:19px;text-align:left;box-shadow:0 8px 25px #49346b08;transition:.18s}.mode:hover{transform:translateY(-3px);box-shadow:0 12px 28px #49346b14}.mode .emoji{font-size:28px}.mode h4{margin:12px 0 6px;font-size:17px;color:var(--deep)}.mode p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.mode button{margin-top:16px;border:0;border-radius:11px;background:var(--lav);color:var(--deep);padding:10px 13px;font-weight:800;width:100%}
+.play-area{margin:22px 0 34px;background:white;border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 12px 35px #49346b0d;display:none}.play-area.active{display:block}.play-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tag{font-size:11px;font-weight:800;color:var(--purple);background:var(--lav);padding:7px 10px;border-radius:999px}.close{border:1px solid var(--line);background:white;color:var(--muted);border-radius:10px;padding:7px 11px}.play-area h3{font-size:25px;color:var(--deep);margin:18px 0 7px}.instruction{color:var(--muted);font-size:14px;margin:0 0 18px;line-height:1.5}.clues{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:18px 0}.clue{background:var(--soft);border:1px solid var(--line);border-radius:15px;padding:19px 12px;text-align:center;font-weight:750;min-height:76px;display:grid;place-items:center}.movies{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}.movie{border:1px solid var(--line);border-radius:13px;background:var(--soft);padding:17px 10px;font-weight:800;color:var(--deep);text-align:center}.answer-row{display:flex;gap:9px;margin-top:18px}.answer-row input{flex:1;min-width:0;border:1px solid #dcd1ed;border-radius:12px;padding:13px 14px;font-size:15px;outline:none}.answer-row input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7952b81a}.primary{border:0;background:var(--purple);color:white;border-radius:12px;padding:12px 17px;font-weight:800}.feedback{margin-top:14px;padding:13px 14px;border-radius:12px;background:#f3fbf6;color:var(--green);font-size:14px;display:none;line-height:1.5}.feedback.show{display:block}.feedback.wrong{background:#fff5f5;color:var(--red)}.hint{margin-top:12px;border:0;background:transparent;color:var(--purple);font-weight:750;padding:7px 0}.foot{padding:10px 0 38px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}.note{background:#fff9e9;border:1px solid #f2e5bd;color:#76602a;border-radius:14px;padding:13px 15px;font-size:12px;line-height:1.55;margin:20px 0 0}
+@media(max-width:760px){.modes{grid-template-columns:1fr}.mode{display:grid;grid-template-columns:45px 1fr;column-gap:10px}.mode .emoji{grid-row:span 3}.mode h4{margin:1px 0 4px}.mode button{grid-column:2;margin-top:10px}.section-title{align-items:start;flex-direction:column}.answer-row{flex-direction:column}.primary{width:100%}}
+@media(max-width:420px){.clues,.movies{grid-template-columns:1fr 1fr}.brand h1{font-size:18px}.hero{padding-top:28px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+ <div class="top">
+  <div class="brand"><div class="logo">🎬</div><div><h1>Kollywood Connect</h1><p id="tagline">Tamil cinema. Clever connections.</p></div></div>
+  <button class="lang" id="langBtn" type="button">தமிழ்</button>
+ </div>
+</header>
+<main class="wrap">
+ <section class="hero">
+  <span class="eyebrow" id="eyebrow">FREE TAMIL MOVIE PUZZLES</span>
+  <h2 id="heroTitle">How well do you know<br>Kollywood?</h2>
+  <p id="heroDesc">Solve movie clues, discover the connection and match actors to films. A fresh challenge for every movie fan.</p>
+  <div class="stats"><div class="stat"><strong id="scoreLabel">Score:</strong> <span id="score">0</span></div><div class="stat"><strong id="playedLabel">Games played:</strong> <span id="played">0</span></div></div>
+ </section>
+ <div class="section-title"><h3 id="chooseTitle">Choose your game</h3><span id="chooseSub">Pick a challenge and play</span></div>
+ <section class="modes">
+  <article class="mode"><div class="emoji">🕵️</div><h4 id="m1Title">Four Clues, One Movie</h4><p id="m1Desc">Read four hints and guess the Tamil movie.</p><button onclick="startGame(1)" id="m1Btn">Play now →</button></article>
+  <article class="mode"><div class="emoji">🧩</div><h4 id="m2Title">Movie Connections</h4><p id="m2Desc">Find the shared link between four movie titles.</p><button onclick="startGame(2)" id="m2Btn">Play now →</button></article>
+  <article class="mode"><div class="emoji">⭐</div><h4 id="m3Title">Actors to Movie</h4><p id="m3Desc">Four actors. Can you name the movie they share?</p><button onclick="startGame(3)" id="m3Btn">Play now →</button></article>
+ </section>
+ <section class="play-area" id="playArea" aria-live="polite">
+  <div class="play-head"><span class="tag" id="gameTag">CHALLENGE</span><button class="close" onclick="closeGame()" id="closeBtn">Close ✕</button></div>
+  <h3 id="gameTitle"></h3><p class="instruction" id="gameInstruction"></p>
+  <div id="puzzleContent"></div>
+  <div class="answer-row"><input id="answerInput" type="text" autocomplete="off" placeholder="Type your answer..." aria-label="Your answer"><button class="primary" id="submitBtn" onclick="checkAnswer()">Submit</button></div>
+  <button class="hint" id="hintBtn" onclick="showHint()">Need a hint?</button>
+  <div class="feedback" id="feedback" role="status"></div>
+ </section>
+ <div class="note" id="copyrightNote"><strong>Fan-made game:</strong> Kollywood Connect is an independent movie-trivia project and is not affiliated with any film studio. We use our own written clues and trivia. Film titles and names are used only to identify films and artists.</div>
+</main>
+<footer class="wrap foot" id="footerText">Made for Tamil cinema fans 💜 · A small independent fan project</footer>
+<script>
+const text = {
+ en:{
+  tagline:"Tamil cinema. Clever connections.",eyebrow:"FREE TAMIL MOVIE PUZZLES",heroTitle:"How well do you know<br>Kollywood?",heroDesc:"Solve movie clues, discover the connection and match actors to films. A fresh challenge for every movie fan.",
+  scoreLabel:"Score:",playedLabel:"Games played:",chooseTitle:"Choose your game",chooseSub:"Pick a challenge and play",
+  m1Title:"Four Clues, One Movie",m1Desc:"Read four hints and guess the Tamil movie.",m2Title:"Movie Connections",m2Desc:"Find the shared link between four movie titles.",m3Title:"Actors to Movie",m3Desc:"Four actors. Can you name the movie they share?",play:"Play now →",
+  close:"Close ✕",submit:"Submit",placeholder:"Type your answer...",hint:"Need a hint?",correct:"Correct! Great movie knowledge. +10 points added.",wrong:"Not quite. Try again, or use a hint.",hint1:"Hint: This film stars Ajith Kumar.",hint2:"Hint: The story revolves around a high-stakes gambling game.",hint3:"Hint: All four films were directed by Mani Ratnam.",hint4:"Hint: This is a 2004 action drama starring Vijay and Trisha.",
+  title1:"Four Clues, One Movie",inst1:"Use these four clues to identify the Tamil movie.",title2:"Movie Connections",inst2:"What is the common connection between these four films?",title3:"Actors to Movie",inst3:"Which Tamil movie features all four actors listed below?",
+  c1:["🏎️ Racing","🎲 High-stakes gambling","💰 A huge cash prize","🕶️ A group of friends"],movies:["Roja","Bombay","Nayakan","Mouna Ragam"],actors:["Vijay","Trisha","Prakash Raj","Ashish Vidyarthi"],
+  hintShown:"Hint",copyright:"Fan-made game:",copyrightText:"Kollywood Connect is an independent movie-trivia project and is not affiliated with any film studio. We use our own written clues and trivia. Film titles and names are used only to identify films and artists.",
+  footer:"Made for Tamil cinema fans 💜 · A small independent fan project",empty:"Please type an answer first."
+ },
+ ta:{
+  tagline:"தமிழ் சினிமா. சுவாரஸ்யமான புதிர்கள்.",eyebrow:"இலவச தமிழ் திரைப்படப் புதிர்கள்",heroTitle:"கோலிவுட் பற்றி உங்களுக்கு<br>எவ்வளவு தெரியும்?",heroDesc:"திரைப்படக் குறிப்புகளைக் கண்டுபிடியுங்கள், தொடர்பை அறியுங்கள், நடிகர்களை வைத்து படத்தின் பெயரைக் கூறுங்கள்!",
+  scoreLabel:"மதிப்பெண்:",playedLabel:"விளையாடியவை:",chooseTitle:"உங்கள் விளையாட்டைத் தேர்வு செய்யுங்கள்",chooseSub:"ஒரு புதிரைத் தேர்ந்தெடுத்து விளையாடுங்கள்",
+  m1Title:"நான்கு குறிப்புகள், ஒரு படம்",m1Desc:"நான்கு குறிப்புகளை வைத்து படத்தின் பெயரைக் கண்டுபிடியுங்கள்.",m2Title:"திரைப்படத் தொடர்புகள்",m2Desc:"நான்கு படங்களுக்கும் உள்ள பொதுவான தொடர்பைக் கண்டுபிடியுங்கள்.",m3Title:"நடிகர்கள் முதல் படம் வரை",m3Desc:"இந்த நான்கு நடிகர்களும் நடித்த படத்தைக் கண்டுபிடியுங்கள்.",play:"விளையாடுங்கள் →",
+  close:"மூடு ✕",submit:"சமர்ப்பி",placeholder:"படத்தின் பெயரை உள்ளிடுங்கள்...",hint:"குறிப்பு வேண்டுமா?",correct:"சரியான பதில்! அருமை. 10 மதிப்பெண்கள் சேர்க்கப்பட்டன.",wrong:"சரியில்லை. மீண்டும் முயற்சி செய்யுங்கள் அல்லது குறிப்பு பாருங்கள்.",hint1:"குறிப்பு: இந்தப் படத்தில் அஜித் குமார் நடித்துள்ளார்.",hint2:"குறிப்பு: பெரிய பணப்பரிசை மையமாகக் கொண்ட சூதாட்டக் கதை.",hint3:"குறிப்பு: இந்த நான்கு படங்களையும் இயக்கியவர் மணிரத்னம்.",hint4:"குறிப்பு: விஜய், த்ரிஷா நடித்த 2004ஆம் ஆண்டு ஆக்ஷன் படம்.",
+  title1:"நான்கு குறிப்புகள், ஒரு படம்",inst1:"இந்த நான்கு குறிப்புகளையும் வைத்து படத்தைக் கண்டுபிடியுங்கள்.",title2:"திரைப்படத் தொடர்புகள்",inst2:"இந்த நான்கு படங்களுக்கும் உள்ள பொதுவான தொடர்பு என்ன?",title3:"நடிகர்கள் முதல் படம் வரை",inst3:"கீழே உள்ள நான்கு நடிகர்களும் நடித்த தமிழ்ப் படம் எது?",
+  c1:["🏎️ கார் பந்தயம்","🎲 பெரிய சூதாட்டம்","💰 பெரும் பணப்பரிசு","🕶️ நண்பர்கள் குழு"],movies:["ரோஜா","பம்பாய்","நாயகன்","மௌன ராகம்"],actors:["விஜய்","த்ரிஷா","பிரகாஷ் ராஜ்","ஆஷிஷ் வித்யார்த்தி"],
+  hintShown:"குறிப்பு",copyright:"ரசிகர்களுக்கான விளையாட்டு:",copyrightText:"Kollywood Connect ஒரு சுயாதீன திரைப்பட வினாடி வினா திட்டம். எந்த திரைப்பட நிறுவனத்துடனும் தொடர்புடையது அல்ல. எங்களுடைய சொந்தக் குறிப்புகள் மற்றும் தகவல்களைப் பயன்படுத்துகிறோம்.",
+  footer:"தமிழ் சினிமா ரசிகர்களுக்காக 💜 · சுயாதீன ரசிகர் திட்டம்",empty:"முதலில் பதிலை உள்ளிடுங்கள்."
+ }
+};
+let lang="en",current=0,score=Number(localStorage.getItem("kc_score")||0),played=Number(localStorage.getItem("kc_played")||0),hintUsed=false,solved=false;
+const answers={1:["mankatha","மங்காத்தா"],2:["mani ratnam","maniratnam","மணிரத்னம்"],3:["ghilli","ghilli","கில்லி"]};
+const $=id=>document.getElementById(id);
+function renderLang(){
+ const t=text[lang];
+ ["tagline","eyebrow","heroTitle","heroDesc","scoreLabel","playedLabel","chooseTitle","chooseSub","m1Title","m1Desc","m2Title","m2Desc","m3Title","m3Desc","footerText"].forEach(k=>$(k).innerHTML=t[k]);
+ ["m1Btn","m2Btn","m3Btn"].forEach(k=>$(k).textContent=t.play);
+ $("langBtn").textContent=lang==="en"?"தமிழ்":"English";
+ $("score").textContent=score;$("played").textContent=played;
+ $("closeBtn").textContent=t.close;$("submitBtn").textContent=t.submit;$("answerInput").placeholder=t.placeholder;$("hintBtn").textContent=t.hint;
+ $("copyrightNote").innerHTML="<strong>"+t.copyright+"</strong> "+t.copyrightText;
+ if(current) renderGame();
+}
+function startGame(n){
+ current=n;hintUsed=false;solved=false;$("feedback").className="feedback";$("feedback").textContent="";$("answerInput").value="";
+ const t=text[lang];$("playArea").classList.add("active");$("gameTag").textContent="GAME 0"+n;
+ $("gameTitle").textContent=t["title"+n];$("gameInstruction").textContent=t["inst"+n];
+ let items=n===1?t.c1:n===2?t.movies:t.actors;
+ $("puzzleContent").innerHTML='<div class="'+(n===1?"clues":"movies")+'">'+items.map(x=>'<div class="'+(n===1?"clue":"movie")+'">'+escapeHtml(x)+'</div>').join("")+'</div>';
+ $("answerInput").focus();$("playArea").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function normal(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\u0B80-\u0BFF]/g,"").trim();}
+function checkAnswer(){
+ const t=text[lang],val=normal($("answerInput").value);
+ if(!val){showFeedback(t.empty,true);return}
+ if(solved)return;
+ const valid=answers[current].some(a=>normal(a)===val);
+ if(valid){solved=true;score+=hintUsed?5:10;played++;localStorage.setItem("kc_score",score);localStorage.setItem("kc_played",played);$("score").textContent=score;$("played").textContent=played;showFeedback(t.correct,false)}
+ else showFeedback(t.wrong,true);
+}
+function showFeedback(msg,wrong){$("feedback").textContent=msg;$("feedback").className="feedback show"+(wrong?" wrong":"");}
+function showHint(){if(solved)return;hintUsed=true;const t=text[lang];showFeedback(t["hint"+current],false);}
+function closeGame(){current=0;$("playArea").classList.remove("active");$("feedback").className="feedback";window.scrollTo({top:0,behavior:"smooth"});}
+$("langBtn").addEventListener("click",()=>{lang=lang==="en"?"ta":"en";renderLang()});
+$("answerInput").addEventListener("keydown",e=>{if(e.key==="Enter")checkAnswer()});
+renderLang();
+</script>
+</body>
+</html>
