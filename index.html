@@ -3,113 +3,102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Kollywood Connect - free Tamil cinema puzzles and movie guessing games in Tamil and English.">
-<title>Kollywood Connect | Tamil Movie Puzzle Games</title>
+<meta name="description" content="Kollywood Connect — playful Tamil cinema picture and written clue puzzles in English and Tamil.">
+<meta name="theme-color" content="#7952b8">
+<title>Kollywood Connect | Tamil Movie Puzzles</title>
 <style>
-:root{--lav:#eee6ff;--purple:#7952b8;--deep:#49346b;--ink:#302642;--muted:#766d83;--white:#fff;--line:#e8e0f2;--soft:#faf8ff;--green:#25865a;--red:#b84d5a}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f7f2ff 0%,#fff 420px);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button{font:inherit;cursor:pointer}.wrap{width:min(1080px,92%);margin:auto}
-header{padding:22px 0 12px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:var(--purple);color:white;display:grid;place-items:center;font-size:24px;box-shadow:0 8px 22px #7952b833}.brand h1{font-size:21px;margin:0;color:var(--deep)}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.lang{border:1px solid var(--line);background:white;border-radius:999px;padding:9px 13px;color:var(--deep);font-weight:700}
-.hero{padding:36px 0 26px;text-align:center}.eyebrow{display:inline-block;padding:7px 12px;background:#eee6ff;border-radius:999px;color:var(--purple);font-size:12px;font-weight:800;letter-spacing:.04em}.hero h2{font-size:clamp(32px,6vw,54px);line-height:1.06;margin:16px auto 12px;max-width:760px;color:var(--deep);letter-spacing:-.04em}.hero p{max-width:610px;margin:0 auto;color:var(--muted);font-size:16px;line-height:1.6}
-.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0 0}.stat{background:white;border:1px solid var(--line);padding:9px 14px;border-radius:13px;font-size:13px;color:var(--muted)}.stat strong{color:var(--deep)}
+:root{--lav:#eee7ff;--lav2:#f8f5ff;--purple:#7952b8;--deep:#49346b;--ink:#302642;--muted:#786f85;--white:#fff;--line:#e8e0f2;--green:#287d55;--red:#b84d5a;--gold:#f3c96b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#f7f2ff 0,#fff 470px);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1080px,92%);margin:auto}
+header{padding:22px 0 10px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:var(--purple);color:white;display:grid;place-items:center;font-size:25px;box-shadow:0 8px 22px #7952b833}.brand h1{font-size:21px;margin:0;color:var(--deep)}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.lang{border:1px solid var(--line);background:white;border-radius:999px;padding:9px 14px;color:var(--deep);font-weight:800}
+.hero{text-align:center;padding:42px 0 27px}.eyebrow{display:inline-block;padding:7px 12px;background:var(--lav);border-radius:999px;color:var(--purple);font-size:11px;font-weight:900;letter-spacing:.08em}.hero h2{font-size:clamp(34px,6vw,56px);line-height:1.04;margin:16px auto 12px;max-width:760px;color:var(--deep);letter-spacing:-.045em}.hero p{max-width:620px;margin:auto;color:var(--muted);font-size:15px;line-height:1.7}.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0 0}.stat{background:white;border:1px solid var(--line);padding:9px 14px;border-radius:13px;font-size:13px;color:var(--muted)}.stat strong{color:var(--deep)}
 .section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 0 14px}.section-title h3{margin:0;color:var(--deep);font-size:21px}.section-title span{font-size:12px;color:var(--muted)}
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.mode{background:white;border:1px solid var(--line);border-radius:20px;padding:19px;text-align:left;box-shadow:0 8px 25px #49346b08;transition:.18s}.mode:hover{transform:translateY(-3px);box-shadow:0 12px 28px #49346b14}.mode .emoji{font-size:28px}.mode h4{margin:12px 0 6px;font-size:17px;color:var(--deep)}.mode p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.mode button{margin-top:16px;border:0;border-radius:11px;background:var(--lav);color:var(--deep);padding:10px 13px;font-weight:800;width:100%}
-.play-area{margin:22px 0 34px;background:white;border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 12px 35px #49346b0d;display:none}.play-area.active{display:block}.play-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tag{font-size:11px;font-weight:800;color:var(--purple);background:var(--lav);padding:7px 10px;border-radius:999px}.close{border:1px solid var(--line);background:white;color:var(--muted);border-radius:10px;padding:7px 11px}.play-area h3{font-size:25px;color:var(--deep);margin:18px 0 7px}.instruction{color:var(--muted);font-size:14px;margin:0 0 18px;line-height:1.5}.clues{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:18px 0}.clue{background:var(--soft);border:1px solid var(--line);border-radius:15px;padding:19px 12px;text-align:center;font-weight:750;min-height:76px;display:grid;place-items:center}.movies{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}.movie{border:1px solid var(--line);border-radius:13px;background:var(--soft);padding:17px 10px;font-weight:800;color:var(--deep);text-align:center}.answer-row{display:flex;gap:9px;margin-top:18px}.answer-row input{flex:1;min-width:0;border:1px solid #dcd1ed;border-radius:12px;padding:13px 14px;font-size:15px;outline:none}.answer-row input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7952b81a}.primary{border:0;background:var(--purple);color:white;border-radius:12px;padding:12px 17px;font-weight:800}.feedback{margin-top:14px;padding:13px 14px;border-radius:12px;background:#f3fbf6;color:var(--green);font-size:14px;display:none;line-height:1.5}.feedback.show{display:block}.feedback.wrong{background:#fff5f5;color:var(--red)}.hint{margin-top:12px;border:0;background:transparent;color:var(--purple);font-weight:750;padding:7px 0}.foot{padding:10px 0 38px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}.note{background:#fff9e9;border:1px solid #f2e5bd;color:#76602a;border-radius:14px;padding:13px 15px;font-size:12px;line-height:1.55;margin:20px 0 0}
-@media(max-width:760px){.modes{grid-template-columns:1fr}.mode{display:grid;grid-template-columns:45px 1fr;column-gap:10px}.mode .emoji{grid-row:span 3}.mode h4{margin:1px 0 4px}.mode button{grid-column:2;margin-top:10px}.section-title{align-items:start;flex-direction:column}.answer-row{flex-direction:column}.primary{width:100%}}
-@media(max-width:420px){.clues,.movies{grid-template-columns:1fr 1fr}.brand h1{font-size:18px}.hero{padding-top:28px}}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.mode{background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 8px 25px #49346b08;transition:.18s}.mode:hover{transform:translateY(-3px);box-shadow:0 12px 28px #49346b14}.mode .emoji{font-size:32px}.mode h4{margin:12px 0 6px;font-size:19px;color:var(--deep)}.mode p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}.mode .meta{font-size:11px;color:var(--purple);font-weight:800;margin-top:13px}.mode button{margin-top:16px;border:0;border-radius:12px;background:var(--purple);color:white;padding:12px 14px;font-weight:850;width:100%}
+.play-area{margin:23px 0 36px;background:white;border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 12px 35px #49346b0d;display:none}.play-area.active{display:block}.play-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tag{font-size:11px;font-weight:900;color:var(--purple);background:var(--lav);padding:7px 11px;border-radius:999px}.close{border:1px solid var(--line);background:white;color:var(--muted);border-radius:10px;padding:8px 11px}.play-area h3{font-size:25px;color:var(--deep);margin:18px 0 7px}.instruction{color:var(--muted);font-size:14px;margin:0 0 16px;line-height:1.55}.progressline{height:7px;background:#f0ebf7;border-radius:99px;overflow:hidden;margin:12px 0 18px}.progressline span{display:block;height:100%;background:linear-gradient(90deg,#a98be0,var(--purple));width:0;transition:width .2s}.progress-label{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.picture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.picture-tile{min-height:145px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#fbf9ff,#f0eaff);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;position:relative;overflow:hidden}.picture-tile:before{content:"";position:absolute;width:115px;height:115px;border-radius:50%;background:#fff9;top:-58px;right:-35px}.picture-tile .art{font-size:54px;z-index:1;filter:drop-shadow(0 5px 4px #49346b14)}.picture-tile small{font-size:10px;letter-spacing:.1em;color:#9588a8;font-weight:900;z-index:1}.clue-list{display:grid;gap:10px;margin:18px 0}.written-clue{border:1px solid var(--line);background:var(--lav2);border-radius:14px;padding:14px 15px;display:flex;gap:12px;align-items:flex-start}.written-clue .num{width:27px;height:27px;border-radius:9px;background:var(--lav);color:var(--purple);display:grid;place-items:center;font-weight:900;font-size:12px;flex:none}.written-clue p{margin:3px 0 0;line-height:1.5;font-size:14px}.written-clue.locked{opacity:.48;background:#faf9fc}.written-clue.locked p{filter:blur(4px);user-select:none}
+.answer-row{display:flex;gap:9px;margin-top:19px}.answer-row input{flex:1;min-width:0;border:1px solid #dcd1ed;border-radius:12px;padding:13px 14px;font-size:15px;outline:none}.answer-row input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7952b81a}.primary,.secondary{border:0;border-radius:12px;padding:12px 17px;font-weight:850}.primary{background:var(--purple);color:white}.secondary{background:var(--lav);color:var(--deep)}.action-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.action-row button{flex:1;min-width:130px}.feedback{margin-top:14px;padding:13px 14px;border-radius:12px;background:#f1faf5;color:var(--green);font-size:14px;display:none;line-height:1.55}.feedback.show{display:block}.feedback.wrong{background:#fff5f5;color:var(--red)}.feedback.neutral{background:var(--lav2);color:var(--deep)}.answer-reveal{margin-top:14px;border:1px dashed #b8a4dc;background:#faf7ff;border-radius:14px;padding:15px;color:var(--deep);display:none}.answer-reveal.show{display:block}.answer-reveal strong{font-size:18px}.small-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:20px}.foot{padding:10px 0 38px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+@media(max-width:680px){.modes{grid-template-columns:1fr}.mode{padding:19px}.section-title{align-items:start;flex-direction:column}.answer-row{flex-direction:column}.primary{width:100%}.picture-tile{min-height:125px}.picture-tile .art{font-size:46px}}
+@media(max-width:390px){.picture-grid{gap:8px}.picture-tile{min-height:112px}.picture-tile .art{font-size:40px}.brand h1{font-size:18px}.hero{padding-top:32px}}
 </style>
 </head>
 <body>
-<header class="wrap">
- <div class="top">
-  <div class="brand"><div class="logo">🎬</div><div><h1>Kollywood Connect</h1><p id="tagline">Tamil cinema. Clever connections.</p></div></div>
-  <button class="lang" id="langBtn" type="button">தமிழ்</button>
- </div>
-</header>
+<header class="wrap"><div class="top">
+ <div class="brand"><div class="logo">🎬</div><div><h1>Kollywood Connect</h1><p id="tagline">Tamil cinema. Clever connections.</p></div></div>
+ <button class="lang" id="langBtn" type="button">தமிழ்</button>
+</div></header>
 <main class="wrap">
- <section class="hero">
-  <span class="eyebrow" id="eyebrow">FREE TAMIL MOVIE PUZZLES</span>
-  <h2 id="heroTitle">How well do you know<br>Kollywood?</h2>
-  <p id="heroDesc">Solve movie clues, discover the connection and match actors to films. A fresh challenge for every movie fan.</p>
-  <div class="stats"><div class="stat"><strong id="scoreLabel">Score:</strong> <span id="score">0</span></div><div class="stat"><strong id="playedLabel">Games played:</strong> <span id="played">0</span></div></div>
- </section>
- <div class="section-title"><h3 id="chooseTitle">Choose your game</h3><span id="chooseSub">Pick a challenge and play</span></div>
- <section class="modes">
-  <article class="mode"><div class="emoji">🕵️</div><h4 id="m1Title">Four Clues, One Movie</h4><p id="m1Desc">Read four hints and guess the Tamil movie.</p><button onclick="startGame(1)" id="m1Btn">Play now →</button></article>
-  <article class="mode"><div class="emoji">🧩</div><h4 id="m2Title">Movie Connections</h4><p id="m2Desc">Find the shared link between four movie titles.</p><button onclick="startGame(2)" id="m2Btn">Play now →</button></article>
-  <article class="mode"><div class="emoji">⭐</div><h4 id="m3Title">Actors to Movie</h4><p id="m3Desc">Four actors. Can you name the movie they share?</p><button onclick="startGame(3)" id="m3Btn">Play now →</button></article>
- </section>
- <section class="play-area" id="playArea" aria-live="polite">
-  <div class="play-head"><span class="tag" id="gameTag">CHALLENGE</span><button class="close" onclick="closeGame()" id="closeBtn">Close ✕</button></div>
-  <h3 id="gameTitle"></h3><p class="instruction" id="gameInstruction"></p>
-  <div id="puzzleContent"></div>
-  <div class="answer-row"><input id="answerInput" type="text" autocomplete="off" placeholder="Type your answer..." aria-label="Your answer"><button class="primary" id="submitBtn" onclick="checkAnswer()">Submit</button></div>
-  <button class="hint" id="hintBtn" onclick="showHint()">Need a hint?</button>
-  <div class="feedback" id="feedback" role="status"></div>
- </section>
- <div class="note" id="copyrightNote"><strong>Fan-made game:</strong> Kollywood Connect is an independent movie-trivia project and is not affiliated with any film studio. We use our own written clues and trivia. Film titles and names are used only to identify films and artists.</div>
+<section class="hero">
+ <span class="eyebrow" id="eyebrow">A LITTLE GAME FOR BIG KOLLYWOOD FANS</span>
+ <h2 id="heroTitle">Think you know<br>your Tamil movies?</h2>
+ <p id="heroDesc">Look closely, connect the clues and guess the movie. Two ways to play, made for Tamil cinema fans.</p>
+ <div class="stats"><div class="stat"><strong id="scoreLabel">Score:</strong> <span id="score">0</span></div><div class="stat"><strong id="playedLabel">Puzzles solved:</strong> <span id="played">0</span></div></div>
+</section>
+<div class="section-title"><h3 id="chooseTitle">Choose your challenge</h3><span id="chooseSub">Two games. Lots of movie clues.</span></div>
+<section class="modes">
+ <article class="mode"><div class="emoji">🖼️</div><h4 id="m1Title">Picture Puzzle</h4><p id="m1Desc">Four visual clues. One Tamil movie. Can you connect them?</p><div class="meta" id="m1Meta">11 puzzles · 4 picture clues each</div><button onclick="startGame('picture')" id="m1Btn">Play Picture Puzzle →</button></article>
+ <article class="mode"><div class="emoji">📝</div><h4 id="m2Title">Written Clues</h4><p id="m2Desc">Read the clues one by one and identify the movie.</p><div class="meta" id="m2Meta">10 puzzles · 4 clues each</div><button onclick="startGame('written')" id="m2Btn">Play Written Clues →</button></article>
+</section>
+<section class="play-area" id="playArea" aria-live="polite">
+ <div class="play-head"><span class="tag" id="gameTag">PICTURE PUZZLE</span><button class="close" onclick="closeGame()" id="closeBtn">Close ✕</button></div>
+ <h3 id="gameTitle"></h3><p class="instruction" id="gameInstruction"></p>
+ <div class="progress-label"><span id="progressText">Puzzle 1 of 11</span><span id="clueProgress">4 clues</span></div><div class="progressline"><span id="progressBar"></span></div>
+ <div id="puzzleContent"></div>
+ <div class="answer-row"><input id="answerInput" type="text" autocomplete="off" placeholder="Type the movie name..." aria-label="Movie answer"><button class="primary" id="submitBtn" onclick="checkAnswer()">Submit</button></div>
+ <div class="action-row"><button class="secondary" id="revealBtn" onclick="revealNext()">Reveal next clue</button><button class="secondary" id="skipBtn" onclick="nextPuzzle()">Next puzzle →</button></div>
+ <div class="feedback" id="feedback" role="status"></div><div class="answer-reveal" id="answerReveal"></div>
+</section>
+<div class="small-note" id="fanNote">Kollywood Connect is an independent fan-made puzzle project. It is not affiliated with film studios. Picture clues are original emoji-style visual representations for this first version; movie titles are used only as answers.</div>
 </main>
-<footer class="wrap foot" id="footerText">Made for Tamil cinema fans 💜 · A small independent fan project</footer>
+<footer class="wrap foot" id="footerText">Made with 💜 for Tamil cinema fans · Independent fan project</footer>
 <script>
-const text = {
- en:{
-  tagline:"Tamil cinema. Clever connections.",eyebrow:"FREE TAMIL MOVIE PUZZLES",heroTitle:"How well do you know<br>Kollywood?",heroDesc:"Solve movie clues, discover the connection and match actors to films. A fresh challenge for every movie fan.",
-  scoreLabel:"Score:",playedLabel:"Games played:",chooseTitle:"Choose your game",chooseSub:"Pick a challenge and play",
-  m1Title:"Four Clues, One Movie",m1Desc:"Read four hints and guess the Tamil movie.",m2Title:"Movie Connections",m2Desc:"Find the shared link between four movie titles.",m3Title:"Actors to Movie",m3Desc:"Four actors. Can you name the movie they share?",play:"Play now →",
-  close:"Close ✕",submit:"Submit",placeholder:"Type your answer...",hint:"Need a hint?",correct:"Correct! Great movie knowledge. +10 points added.",wrong:"Not quite. Try again, or use a hint.",hint1:"Hint: This film stars Ajith Kumar.",hint2:"Hint: The story revolves around a high-stakes gambling game.",hint3:"Hint: All four films were directed by Mani Ratnam.",hint4:"Hint: This is a 2004 action drama starring Vijay and Trisha.",
-  title1:"Four Clues, One Movie",inst1:"Use these four clues to identify the Tamil movie.",title2:"Movie Connections",inst2:"What is the common connection between these four films?",title3:"Actors to Movie",inst3:"Which Tamil movie features all four actors listed below?",
-  c1:["🏎️ Racing","🎲 High-stakes gambling","💰 A huge cash prize","🕶️ A group of friends"],movies:["Roja","Bombay","Nayakan","Mouna Ragam"],actors:["Vijay","Trisha","Prakash Raj","Ashish Vidyarthi"],
-  hintShown:"Hint",copyright:"Fan-made game:",copyrightText:"Kollywood Connect is an independent movie-trivia project and is not affiliated with any film studio. We use our own written clues and trivia. Film titles and names are used only to identify films and artists.",
-  footer:"Made for Tamil cinema fans 💜 · A small independent fan project",empty:"Please type an answer first."
- },
- ta:{
-  tagline:"தமிழ் சினிமா. சுவாரஸ்யமான புதிர்கள்.",eyebrow:"இலவச தமிழ் திரைப்படப் புதிர்கள்",heroTitle:"கோலிவுட் பற்றி உங்களுக்கு<br>எவ்வளவு தெரியும்?",heroDesc:"திரைப்படக் குறிப்புகளைக் கண்டுபிடியுங்கள், தொடர்பை அறியுங்கள், நடிகர்களை வைத்து படத்தின் பெயரைக் கூறுங்கள்!",
-  scoreLabel:"மதிப்பெண்:",playedLabel:"விளையாடியவை:",chooseTitle:"உங்கள் விளையாட்டைத் தேர்வு செய்யுங்கள்",chooseSub:"ஒரு புதிரைத் தேர்ந்தெடுத்து விளையாடுங்கள்",
-  m1Title:"நான்கு குறிப்புகள், ஒரு படம்",m1Desc:"நான்கு குறிப்புகளை வைத்து படத்தின் பெயரைக் கண்டுபிடியுங்கள்.",m2Title:"திரைப்படத் தொடர்புகள்",m2Desc:"நான்கு படங்களுக்கும் உள்ள பொதுவான தொடர்பைக் கண்டுபிடியுங்கள்.",m3Title:"நடிகர்கள் முதல் படம் வரை",m3Desc:"இந்த நான்கு நடிகர்களும் நடித்த படத்தைக் கண்டுபிடியுங்கள்.",play:"விளையாடுங்கள் →",
-  close:"மூடு ✕",submit:"சமர்ப்பி",placeholder:"படத்தின் பெயரை உள்ளிடுங்கள்...",hint:"குறிப்பு வேண்டுமா?",correct:"சரியான பதில்! அருமை. 10 மதிப்பெண்கள் சேர்க்கப்பட்டன.",wrong:"சரியில்லை. மீண்டும் முயற்சி செய்யுங்கள் அல்லது குறிப்பு பாருங்கள்.",hint1:"குறிப்பு: இந்தப் படத்தில் அஜித் குமார் நடித்துள்ளார்.",hint2:"குறிப்பு: பெரிய பணப்பரிசை மையமாகக் கொண்ட சூதாட்டக் கதை.",hint3:"குறிப்பு: இந்த நான்கு படங்களையும் இயக்கியவர் மணிரத்னம்.",hint4:"குறிப்பு: விஜய், த்ரிஷா நடித்த 2004ஆம் ஆண்டு ஆக்ஷன் படம்.",
-  title1:"நான்கு குறிப்புகள், ஒரு படம்",inst1:"இந்த நான்கு குறிப்புகளையும் வைத்து படத்தைக் கண்டுபிடியுங்கள்.",title2:"திரைப்படத் தொடர்புகள்",inst2:"இந்த நான்கு படங்களுக்கும் உள்ள பொதுவான தொடர்பு என்ன?",title3:"நடிகர்கள் முதல் படம் வரை",inst3:"கீழே உள்ள நான்கு நடிகர்களும் நடித்த தமிழ்ப் படம் எது?",
-  c1:["🏎️ கார் பந்தயம்","🎲 பெரிய சூதாட்டம்","💰 பெரும் பணப்பரிசு","🕶️ நண்பர்கள் குழு"],movies:["ரோஜா","பம்பாய்","நாயகன்","மௌன ராகம்"],actors:["விஜய்","த்ரிஷா","பிரகாஷ் ராஜ்","ஆஷிஷ் வித்யார்த்தி"],
-  hintShown:"குறிப்பு",copyright:"ரசிகர்களுக்கான விளையாட்டு:",copyrightText:"Kollywood Connect ஒரு சுயாதீன திரைப்பட வினாடி வினா திட்டம். எந்த திரைப்பட நிறுவனத்துடனும் தொடர்புடையது அல்ல. எங்களுடைய சொந்தக் குறிப்புகள் மற்றும் தகவல்களைப் பயன்படுத்துகிறோம்.",
-  footer:"தமிழ் சினிமா ரசிகர்களுக்காக 💜 · சுயாதீன ரசிகர் திட்டம்",empty:"முதலில் பதிலை உள்ளிடுங்கள்."
- }
+const picturePuzzles = [
+ {answer:["raja rani","ராஜா ராணி"],art:["⛪","🧾","🍦","✈️"],names:["Wedding","Cheque","Ice cream","Airport"]},
+ {answer:["chandramukhi","சந்திரமுகி"],art:["🔔","🏰","🧠","🪷"],names:["Anklet bells","Palace","Psychiatrist","Kolam"]},
+ {answer:["leo","லியோ"],art:["🐆","🦴","👧","☕🍫"],names:["Hyena","Alter ego","Sister","Chocolate coffee"]},
+ {answer:["dorothy","டொரோத்தி"],art:["🐓","📯","🪣","👩"],names:["Hen fight","Whistle","Well","A woman"]},
+ {answer:["10 endrathukulla","10 endrathukkulla","பத்து என்றதுக்குள்ள"],art:["🎭","🚗","🛣️","🤰"],names:["Double role","Driving class","Road trip","Fake pregnancy"]},
+ {answer:["3","moonru","மூன்று"],art:["🏫","🎵","🐶","🧩"],names:["School love","Viral song","Pug","A complex inner world"]},
+ {answer:["kalakalappu","கலகலப்பு"],art:["🏨","🦹","💎","👬"],names:["Hotel","Thief","Diamond","Two leads"]},
+ {answer:["with love","வித் லவ்"],art:["💞","🍳","🍨","🚬"],names:["Two love stories","Cooking","Ice cream","Smoke"]},
+ {answer:["scene","சீன்"],art:["👮","👔","📱","🔊"],names:["Police","Red checked shirt","SIM card","Smart speaker"]},
+ {answer:["aadhi","aathi","ஆதி"],art:["👨‍👩‍👧‍👦","🔥","🏡","🎓"],names:["Cousins","Fire blast","Joint family","College"]},
+ {answer:["uthama puthiran","uthama putthiran","உத்தம புத்திரன்"],art:["💍","🧮","👨‍👩‍👧‍👦","🛕"],names:["Wedding kidnapping","Accountant","Two big families","Ashram"]},
+];
+const writtenPuzzles = [
+ {answer:["santhosh subramaniam","santosh subramaniam","சந்தோஷ் சுப்ரமணியம்"],clues:["A strict father has a very clear idea of how his son should live.","A rainy midnight and a scoop of ice cream become memorable.","The heroine is energetic and hyperactive.","The heroine's father struggles with alcoholism."]},
+ {answer:["vaagai sooda vaa","vaagai soodava","வாகை சூட வா"],clues:["The story unfolds in a village setting.","The villagers earn their living by cutting stones.","The story highlights the transformative power of education.","The heroine runs a small shop in the village."]},
+ {answer:["darling","டார்லிங்"],clues:["A group of four friends stay together at a villa.","Unusual and frightening events begin to happen there.","The heroine's college love interest is connected to the mystery.","A spirit possesses the heroine to seek revenge."]},
+ {answer:["vel","வேல்"],clues:["Two boys are separated at birth.","They grow up in very different environments and cultures.","A twist causes the twins to be swapped.","Even after the truth emerges, their lives remain apart."]},
+ {answer:["modha rathiri","மொத ராத்திரி"],clues:["On her wedding day, the bride decides to elope.","The groom has returned from abroad.","The groom's former love has passed away.","He becomes a source of strength for the bride."]},
+ {answer:["ko","கோ"],clues:["A close-knit group of friends go on to enter different fields, including medicine and media.","Their paths are connected by a shared past.","The hero's close friend is murdered.","The shocking truth is that the villain is the hero's best friend."]},
+ {answer:["pasanga","பசங்க"],clues:["A large group of children form the centre of the story.","Two rival groups are led by boys who live near each other.","The father of one group's leader teaches at their school.","An accident changes the course of the hero's life."]},
+ {answer:["anjaan","அஞ்சான்"],clues:["The story introduces one of Mumbai's most powerful dons.","He suffers the loss of his closest friend.","He takes on a different identity.","He falls in love with the daughter of a police official."]},
+ {answer:["2.0","2 point 0","இரண்டு புள்ளி பூஜ்ஜியம்"],clues:["The antagonist's actions are driven by a cause the film asks us to consider.","The story is built around advanced technology.","The conflict is closely linked to the aura and electromagnetic signals of mobile phones.","The antagonist returns in the form of many smaller versions."]},
+ {answer:["doctor","டாக்டர்"],clues:["The hero is disciplined, calm and extremely straightforward.","A member of the heroine's family is kidnapped.","The hero follows a trail that leads to a chain of henchmen.","The story reaches its conclusion in Goa."]}
+];
+const copy = {
+ en:{tagline:"Tamil cinema. Clever connections.",eyebrow:"A LITTLE GAME FOR BIG KOLLYWOOD FANS",heroTitle:"Think you know<br>your Tamil movies?",heroDesc:"Look closely, connect the clues and guess the movie. Two ways to play, made for Tamil cinema fans.",score:"Score:",played:"Puzzles solved:",choose:"Choose your challenge",chooseSub:"Two games. Lots of movie clues.",m1:"Picture Puzzle",m1d:"Four visual clues. One Tamil movie. Can you connect them?",m1meta:"11 puzzles · 4 picture clues each",m1b:"Play Picture Puzzle →",m2:"Written Clues",m2d:"Read the clues one by one and identify the movie.",m2meta:"10 puzzles · 4 clues each",m2b:"Play Written Clues →",close:"Close ✕",submit:"Submit",placeholder:"Type the movie name...",next:"Next puzzle →",reveal:"Reveal next clue",puzzle:"Puzzle",of:"of",pictureTitle:"Picture Puzzle",pictureInst:"Study the four visual clues and guess the Tamil movie.",writtenTitle:"Written Clues",writtenInst:"Read the clues one at a time. You can submit a guess after each clue.",correct:"Correct! You got it. +10 points!",wrong:"Not quite. Try another answer or reveal the next clue.",empty:"Type a movie name first.",locked:"Reveal the next clue to continue.",allShown:"All clues have been revealed. Try one more guess!",revealed:"Answer:",already:"You have already solved this puzzle. Move to the next one.",finished:"You've completed this game set!",fan:"Kollywood Connect is an independent fan-made puzzle project. It is not affiliated with film studios. Picture clues are original emoji-style visual representations for this first version; movie titles are used only as answers.",footer:"Made with 💜 for Tamil cinema fans · Independent fan project",four:"4 visual clues",clue:"clue",clues:"clues"},
+ ta:{tagline:"தமிழ் சினிமா. சுவாரஸ்யமான தொடர்புகள்.",eyebrow:"கோலிவுட் ரசிகர்களுக்கான சிறிய விளையாட்டு",heroTitle:"தமிழ் படங்களைப் பற்றி<br>உங்களுக்கு எவ்வளவு தெரியும்?",heroDesc:"குறிப்புகளைக் கவனியுங்கள், தொடர்பைக் கண்டுபிடியுங்கள், படத்தின் பெயரைச் சொல்லுங்கள். இரண்டு விதமான விளையாட்டுகள்!",score:"மதிப்பெண்:",played:"வெற்றிகரமான புதிர்கள்:",choose:"உங்கள் சவாலைத் தேர்வு செய்யுங்கள்",chooseSub:"இரண்டு விளையாட்டுகள். நிறைய திரைப்படக் குறிப்புகள்.",m1:"படப் புதிர்",m1d:"நான்கு காட்சிக் குறிப்புகள். ஒரு தமிழ்ப் படம். தொடர்பைக் கண்டுபிடிக்க முடியுமா?",m1meta:"11 புதிர்கள் · ஒவ்வொன்றிலும் 4 படக் குறிப்புகள்",m1b:"படப் புதிரை விளையாடு →",m2:"எழுத்துக் குறிப்புகள்",m2d:"குறிப்புகளை ஒவ்வொன்றாகப் படித்து படத்தைக் கண்டுபிடியுங்கள்.",m2meta:"10 புதிர்கள் · ஒவ்வொன்றிலும் 4 குறிப்புகள்",m2b:"எழுத்துக் குறிப்புகளை விளையாடு →",close:"மூடு ✕",submit:"சமர்ப்பி",placeholder:"படத்தின் பெயரை உள்ளிடுங்கள்...",next:"அடுத்த புதிர் →",reveal:"அடுத்த குறிப்பைக் காட்டு",puzzle:"புதிர்",of:"/",pictureTitle:"படப் புதிர்",pictureInst:"நான்கு காட்சிக் குறிப்புகளையும் பார்த்து தமிழ்ப் படத்தைக் கண்டுபிடியுங்கள்.",writtenTitle:"எழுத்துக் குறிப்புகள்",writtenInst:"குறிப்புகளை ஒவ்வொன்றாகப் பாருங்கள். ஒவ்வொரு குறிப்புக்குப் பிறகும் பதிலை முயற்சிக்கலாம்.",correct:"சரியான பதில்! அருமை. 10 மதிப்பெண்கள்!",wrong:"இல்லை. மீண்டும் முயற்சி செய்யுங்கள் அல்லது அடுத்த குறிப்பைப் பாருங்கள்.",empty:"முதலில் படத்தின் பெயரை உள்ளிடுங்கள்.",locked:"தொடர அடுத்த குறிப்பைத் திறக்கவும்.",allShown:"அனைத்துக் குறிப்புகளும் காட்டப்பட்டுவிட்டன. மீண்டும் முயற்சிக்கவும்!",revealed:"சரியான பதில்:",already:"இந்தப் புதிரை ஏற்கனவே முடித்துவிட்டீர்கள். அடுத்ததற்குச் செல்லுங்கள்.",finished:"இந்த விளையாட்டின் எல்லாப் புதிர்களையும் முடித்துவிட்டீர்கள்!",fan:"Kollywood Connect ரசிகர்களால் உருவாக்கப்பட்ட சுயாதீன விளையாட்டு. இது எந்தத் திரைப்பட நிறுவனத்துடனும் தொடர்புடையது அல்ல. இந்த முதல் பதிப்பில் அசல் emoji-பாணி காட்சிக் குறிப்புகள் பயன்படுத்தப்பட்டுள்ளன; திரைப்படப் பெயர்கள் பதில்களாக மட்டுமே இடம்பெறுகின்றன.",footer:"தமிழ் சினிமா ரசிகர்களுக்காக 💜 · சுயாதீன ரசிகர் திட்டம்",four:"4 காட்சிக் குறிப்புகள்",clue:"குறிப்பு",clues:"குறிப்புகள்"}
 };
-let lang="en",current=0,score=Number(localStorage.getItem("kc_score")||0),played=Number(localStorage.getItem("kc_played")||0),hintUsed=false,solved=false;
-const answers={1:["mankatha","மங்காத்தா"],2:["mani ratnam","maniratnam","மணிரத்னம்"],3:["ghilli","ghilli","கில்லி"]};
+let lang="en",mode="",index=0,visible=4,solved=false,score=Number(localStorage.getItem("kc_score")||0),played=Number(localStorage.getItem("kc_played")||0),wrongCount=0;
 const $=id=>document.getElementById(id);
-function renderLang(){
- const t=text[lang];
- ["tagline","eyebrow","heroTitle","heroDesc","scoreLabel","playedLabel","chooseTitle","chooseSub","m1Title","m1Desc","m2Title","m2Desc","m3Title","m3Desc","footerText"].forEach(k=>$(k).innerHTML=t[k]);
- ["m1Btn","m2Btn","m3Btn"].forEach(k=>$(k).textContent=t.play);
- $("langBtn").textContent=lang==="en"?"தமிழ்":"English";
- $("score").textContent=score;$("played").textContent=played;
- $("closeBtn").textContent=t.close;$("submitBtn").textContent=t.submit;$("answerInput").placeholder=t.placeholder;$("hintBtn").textContent=t.hint;
- $("copyrightNote").innerHTML="<strong>"+t.copyright+"</strong> "+t.copyrightText;
- if(current) renderGame();
-}
-function startGame(n){
- current=n;hintUsed=false;solved=false;$("feedback").className="feedback";$("feedback").textContent="";$("answerInput").value="";
- const t=text[lang];$("playArea").classList.add("active");$("gameTag").textContent="GAME 0"+n;
- $("gameTitle").textContent=t["title"+n];$("gameInstruction").textContent=t["inst"+n];
- let items=n===1?t.c1:n===2?t.movies:t.actors;
- $("puzzleContent").innerHTML='<div class="'+(n===1?"clues":"movies")+'">'+items.map(x=>'<div class="'+(n===1?"clue":"movie")+'">'+escapeHtml(x)+'</div>').join("")+'</div>';
- $("answerInput").focus();$("playArea").scrollIntoView({behavior:"smooth",block:"start"});
-}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function normal(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\u0B80-\u0BFF]/g,"").trim();}
-function checkAnswer(){
- const t=text[lang],val=normal($("answerInput").value);
- if(!val){showFeedback(t.empty,true);return}
- if(solved)return;
- const valid=answers[current].some(a=>normal(a)===val);
- if(valid){solved=true;score+=hintUsed?5:10;played++;localStorage.setItem("kc_score",score);localStorage.setItem("kc_played",played);$("score").textContent=score;$("played").textContent=played;showFeedback(t.correct,false)}
- else showFeedback(t.wrong,true);
-}
-function showFeedback(msg,wrong){$("feedback").textContent=msg;$("feedback").className="feedback show"+(wrong?" wrong":"");}
-function showHint(){if(solved)return;hintUsed=true;const t=text[lang];showFeedback(t["hint"+current],false);}
-function closeGame(){current=0;$("playArea").classList.remove("active");$("feedback").className="feedback";window.scrollTo({top:0,behavior:"smooth"});}
-$("langBtn").addEventListener("click",()=>{lang=lang==="en"?"ta":"en";renderLang()});
-$("answerInput").addEventListener("keydown",e=>{if(e.key==="Enter")checkAnswer()});
-renderLang();
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\u0B80-\u0BFF]/g,"").trim()}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderLang(){let t=copy[lang];$("tagline").textContent=t.tagline;$("eyebrow").textContent=t.eyebrow;$("heroTitle").innerHTML=t.heroTitle;$("heroDesc").textContent=t.heroDesc;$("scoreLabel").textContent=t.score;$("playedLabel").textContent=t.played;$("chooseTitle").textContent=t.choose;$("chooseSub").textContent=t.chooseSub;$("m1Title").textContent=t.m1;$("m1Desc").textContent=t.m1d;$("m1Meta").textContent=t.m1meta;$("m1Btn").textContent=t.m1b;$("m2Title").textContent=t.m2;$("m2Desc").textContent=t.m2d;$("m2Meta").textContent=t.m2meta;$("m2Btn").textContent=t.m2b;$("langBtn").textContent=lang==="en"?"தமிழ்":"English";$("score").textContent=score;$("played").textContent=played;$("closeBtn").textContent=t.close;$("submitBtn").textContent=t.submit;$("answerInput").placeholder=t.placeholder;$("revealBtn").textContent=t.reveal;$("skipBtn").textContent=t.next;$("fanNote").textContent=t.fan;$("footerText").textContent=t.footer;if(mode)renderPuzzle()}
+function startGame(which){mode=which;index=0;beginPuzzle();$("playArea").classList.add("active");$("playArea").scrollIntoView({behavior:"smooth",block:"start"})}
+function bank(){return mode==="picture"?picturePuzzles:writtenPuzzles}
+function beginPuzzle(){visible=mode==="picture"?4:1;solved=false;wrongCount=0;$("answerInput").value="";$("feedback").className="feedback";$("feedback").textContent="";$("answerReveal").className="answer-reveal";$("answerReveal").textContent="";$("gameTag").textContent=mode==="picture"?"PICTURE PUZZLE":"WRITTEN CLUES";$("gameTitle").textContent=copy[lang][mode==="picture"?"pictureTitle":"writtenTitle"]+" · "+(index+1);$("gameInstruction").textContent=copy[lang][mode==="picture"?"pictureInst":"writtenInst"];renderPuzzle();$("answerInput").focus()}
+function renderPuzzle(){const t=copy[lang],p=bank()[index];let total=bank().length;$("progressText").textContent=t.puzzle+" "+(index+1)+" "+t.of+" "+total;$("progressBar").style.width=((index+1)/total*100)+"%";
+if(mode==="picture"){let tiles=p.art.map((a,i)=>`<div class="picture-tile" aria-label="Visual clue ${i+1}"><span class="art">${a}</span><small>CLUE ${i+1}</small></div>`).join("");$("puzzleContent").innerHTML=`<div class="picture-grid">${tiles}</div>`;$("clueProgress").textContent=t.four;$("revealBtn").style.display="none"}
+else{let cards=p.clues.map((c,i)=>`<div class="written-clue ${i>=visible?'locked':''}"><span class="num">${i+1}</span><p>${i<visible?escapeHtml(c):"Reveal to see this clue"}</p></div>`).join("");$("puzzleContent").innerHTML=`<div class="clue-list">${cards}</div>`;$("clueProgress").textContent=visible+" / 4 "+(visible===1?t.clue:t.clues);$("revealBtn").style.display=visible<4?"inline-block":"none"}
+$("answerInput").disabled=solved;$("submitBtn").disabled=solved;$("skipBtn").textContent=t.next}
+function displayAnswer(p){return lang==="ta" && p.answer.length>1 ? p.answer[p.answer.length-1] : p.answer[0]}
+function feedback(message,type="neutral"){$("feedback").textContent=message;$("feedback").className="feedback show "+type}
+function checkAnswer(){let t=copy[lang],p=bank()[index],value=norm($("answerInput").value);if(!value){feedback(t.empty,"wrong");return}if(solved){feedback(t.already);return}if(p.answer.some(a=>norm(a)===value)){solved=true;score+=10;played++;localStorage.setItem("kc_score",score);localStorage.setItem("kc_played",played);$("score").textContent=score;$("played").textContent=played;$("answerInput").disabled=true;$("submitBtn").disabled=true;feedback(t.correct,"");$("answerReveal").innerHTML="<span>"+t.revealed+"</span> <strong>"+escapeHtml(displayAnswer(p))+"</strong>";$("answerReveal").className="answer-reveal show";$("revealBtn").style.display="none"}
+else{wrongCount++;if(mode==="written"&&visible<4){feedback(t.wrong,"wrong")}else if(mode==="picture"&&wrongCount>=3){$("answerReveal").innerHTML="<span>"+t.revealed+"</span> <strong>"+escapeHtml(displayAnswer(p))+"</strong>";$("answerReveal").className="answer-reveal show";feedback(t.wrong+" "+t.revealed+" "+p.answer[0],"wrong")}else{feedback(t.wrong,"wrong")}}}
+function revealNext(){if(mode!=="written"||visible>=4||solved)return;visible++;renderPuzzle();feedback(visible===4?copy[lang].allShown:copy[lang].locked);$("answerInput").focus()}
+function nextPuzzle(){if(index+1>=bank().length){feedback(copy[lang].finished);$("skipBtn").disabled=true;return}index++;$("skipBtn").disabled=false;beginPuzzle()}
+function closeGame(){mode="";$("playArea").classList.remove("active");$("skipBtn").disabled=false;window.scrollTo({top:0,behavior:"smooth"})}
+$("langBtn").addEventListener("click",()=>{lang=lang==="en"?"ta":"en";renderLang()});$("answerInput").addEventListener("keydown",e=>{if(e.key==="Enter")checkAnswer()});renderLang();
 </script>
-</body>
-</html>
+</body></html>
